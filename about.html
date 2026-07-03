@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about TripZo - our story, mission, vision, and the passionate team behind your perfect travel experiences.">
+    <meta name="keywords" content="about tripzo, travel agency team, our story, travel mission, travel vision">
+    <title>About Us - TripZo | Our Story & Team</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero {
+            padding: 10rem 2rem 5rem;
+            background: linear-gradient(135deg, rgba(79, 163, 232, 0.1), rgba(125, 211, 192, 0.1));
+            text-align: center;
+        }
+        .page-hero h1 { font-family: var(--font-secondary); font-size: 3rem; color: var(--text-dark); margin-bottom: 1rem; }
+        .page-hero p { color: var(--text-light); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .breadcrumb { display: flex; justify-content: center; gap: 0.5rem; color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem; }
+        .breadcrumb a { color: var(--primary-color); }
+        .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-story-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+        .about-story-img img { width: 100%; height: 450px; object-fit: cover; }
+        .about-text h2 { font-family: var(--font-secondary); font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .about-text p { color: var(--text-light); line-height: 1.8; margin-bottom: 1rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .team-card { text-align: center; padding: 2rem 1.5rem; border-radius: var(--radius-lg); transition: all var(--transition-smooth); }
+        .team-card:hover { transform: translateY(-10px); }
+        .team-img { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden; border: 4px solid var(--primary-color); }
+        .team-img img { width: 100%; height: 100%; object-fit: cover; }
+        .team-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .team-card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+        .team-social a { width: 35px; height: 35px; background: var(--sky-blue); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--primary-color); margin: 0 0.25rem; transition: all var(--transition-fast); }
+        .team-social a:hover { background: var(--primary-color); color: white; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 3px; height: 100%; background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color)); }
+        .timeline-item { display: flex; justify-content: flex-end; padding-right: calc(50% + 2rem); margin-bottom: 3rem; position: relative; }
+        .timeline-item:nth-child(even) { justify-content: flex-start; padding-right: 0; padding-left: calc(50% + 2rem); }
+        .timeline-content { background: white; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-md); max-width: 350px; position: relative; }
+        .timeline-content::after { content: ''; position: absolute; top: 1.5rem; right: -2rem; width: 1.5rem; height: 3px; background: var(--primary-color); }
+        .timeline-item:nth-child(even) .timeline-content::after { right: auto; left: -2rem; }
+        .timeline-dot { position: absolute; left: 50%; transform: translateX(-50%); top: 1.5rem; width: 20px; height: 20px; background: var(--primary-color); border-radius: 50%; border: 4px solid white; box-shadow: var(--shadow-sm); }
+        .timeline-year { font-weight: 700; color: var(--primary-color); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .timeline-content h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .timeline-content p { color: var(--text-light); font-size: 0.9rem; }
+        body.dark-mode .timeline-content { background: var(--cream); }
+        @media (max-width: 768px) {
+            .about-story { grid-template-columns: 1fr; gap: 2rem; }
+            .about-story-img img { height: 300px; }
+            .about-text h2 { font-size: 2rem; }
+            .timeline::before { left: 2rem; }
+            .timeline-item, .timeline-item:nth-child(even) { justify-content: flex-start; padding: 0 0 0 5rem; }
+            .timeline-content, .timeline-item:nth-child(even) .timeline-content { max-width: 100%; }
+            .timeline-content::after, .timeline-item:nth-child(even) .timeline-content::after { display: none; }
+            .timeline-dot { left: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p>Loading...</p>
+    </div>
+    <div id="scroll-progress"></div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>TripZo</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="packages.html" class="nav-link">Packages</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="offers.html" class="nav-link">Offers</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-extras">
+                <button id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>About Us</span></div>
+        <h1>About TripZo</h1>
+        <p>We are passionate travel enthusiasts dedicated to crafting your perfect journey</p>
+    </header>
+
+    <main>
+        <!-- Our Story -->
+        <section class="section">
+            <div class="container">
+                <div class="about-story">
+                    <div class="about-story-img fade-in-left">
+                        <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?w=800" alt="Travel team planning journeys at an office with maps">
+                    </div>
+                    <div class="about-text fade-in-right">
+                        <span class="section-label">Our Story</span>
+                        <h2>A Journey That Began With a Dream</h2>
+                        <p>TripZo was born from a simple dream — to make extraordinary travel accessible to everyone. Founded in 1999 by travel enthusiast Marco Rivera, we started as a small boutique agency with a big vision: to transform how people explore our beautiful world.</p>
+                        <p>Over 25 years, we have grown into a globally recognized travel brand, helping over 50,000 travelers discover the wonders of our planet. From tropical paradises to snow-capped mountains, bustling cities to serene countryside — we have curated experiences that leave lifelong impressions.</p>
+                        <p>Our team of 120+ passionate travel experts brings firsthand knowledge of every destination we offer, ensuring your journey is not just a trip, but a truly transformative experience.</p>
+                        <a href="booking.html" class="btn btn-primary">Start Your Journey</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="section bg-light">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Our Purpose</span>
+                    <h2>Mission & Vision</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-effect fade-in-up">
+                        <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To create extraordinary travel experiences that connect people with the world's most beautiful destinations while ensuring comfort, safety, and exceptional value at every step of the journey.</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>To be the world's most trusted and inspiring travel company, making meaningful travel experiences accessible to every explorer, while preserving the beauty of our planet for future generations.</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Our Values</h3>
+                        <p>Integrity, excellence, sustainability, and a genuine passion for travel guide everything we do. We believe travel should be transformative, responsible, and unforgettable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">The People Behind The Magic</span>
+                    <h2>Meet Our Team</h2>
+                    <p>Passionate travel experts dedicated to creating your perfect journey</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card glass-effect fade-in-up">
+                        <div class="team-img"><img src="https://i.pravatar.cc/200?img=8" alt="Marco Rivera CEO and Founder portrait"></div>
+                        <h3>Marco Rivera</h3>
+                        <p>CEO & Founder</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="team-img"><img src="https://i.pravatar.cc/200?img=16" alt="Sofia Chen Head of Operations portrait"></div>
+                        <h3>Sofia Chen</h3>
+                        <p>Head of Operations</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="team-img"><img src="https://i.pravatar.cc/200?img=15" alt="James Taylor Lead Travel Consultant portrait"></div>
+                        <h3>James Taylor</h3>
+                        <p>Lead Travel Consultant</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card glass-effect fade-in-up" style="animation-delay: 0.3s">
+                        <div class="team-img"><img src="https://i.pravatar.cc/200?img=10" alt="Aisha Patel Customer Experience Director portrait"></div>
+                        <h3>Aisha Patel</h3>
+                        <p>Customer Experience Director</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="section bg-light">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Our Journey</span>
+                    <h2>Company Timeline</h2>
+                    <p>Milestones that shaped TripZo</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item fade-in-up">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1999</div>
+                            <h3>The Beginning</h3>
+                            <p>Marco Rivera founded TripZo with just 3 employees and a dream to revolutionize travel.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item fade-in-up">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2005</div>
+                            <h3>Going Digital</h3>
+                            <p>Launched our first online booking platform, making travel planning easier than ever.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item fade-in-up">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2012</div>
+                            <h3>Global Expansion</h3>
+                            <p>Opened offices in 15 countries, becoming a recognized international travel brand.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item fade-in-up">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3>Award Winning</h3>
+                            <p>Received the International Travel Agency Excellence Award for outstanding service.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-item fade-in-up">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2024</div>
+                            <h3>Celebrating 25 Years</h3>
+                            <p>50,000+ happy travelers and counting. Thank you for being part of our journey!</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Recognition</span>
+                    <h2>Our Achievements</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-effect fade-in-up">
+                        <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Best Travel Agency 2023</h3>
+                        <p>World Travel Awards</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="feature-icon"><i class="fas fa-medal"></i></div>
+                        <h3>Customer Service Excellence</h3>
+                        <p>International Service Award</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>Sustainable Travel Leader</h3>
+                        <p>Green Travel Certification</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.3s">
+                        <div class="feature-icon"><i class="fas fa-star"></i></div>
+                        <h3>5-Star Rated Agency</h3>
+                        <p>TripAdvisor & Trustpilot</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Travelers Trust Us -->
+        <section class="testimonials section bg-light">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Trust & Credibility</span>
+                    <h2>Why Travelers Trust Us</h2>
+                </div>
+                <div class="features-grid">
+                    <article class="feature-card glass-effect fade-in-up">
+                        <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                        <h3>Verified & Secure</h3>
+                        <p>Licensed, insured, and certified by international travel authorities.</p>
+                    </article>
+                    <article class="feature-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden fees. What you see is what you pay.</p>
+                    </article>
+                    <article class="feature-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                        <h3>24/7 Support</h3>
+                        <p>Our team is always ready to assist you, anytime, anywhere.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo"><i class="fas fa-plane-departure"></i> <span>TripZo</span></div>
+                    <p>Your trusted partner in creating unforgettable travel experiences around the globe.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="offers.html">Special Offers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Destinations</h3>
+                    <ul class="footer-links">
+                        <li><a href="packages.html">Beach Vacations</a></li>
+                        <li><a href="packages.html">Mountain Tours</a></li>
+                        <li><a href="packages.html">City Breaks</a></li>
+                        <li><a href="packages.html">Wildlife Safari</a></li>
+                        <li><a href="packages.html">Cruise Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@tripzo.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TripZo. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/script.js"></script>
+</body>
+</html>

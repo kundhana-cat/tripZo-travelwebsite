@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our stunning travel photography gallery. Browse beaches, mountains, cities, wildlife, and cultural destinations worldwide.">
+    <meta name="keywords" content="travel gallery, travel photos, destination photos, beach photography, mountain travel, wildlife photos">
+    <title>Gallery - TripZo | World Travel Photography</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero { padding: 10rem 2rem 5rem; background: linear-gradient(135deg, rgba(79, 163, 232, 0.1), rgba(125, 211, 192, 0.1)); text-align: center; }
+        .page-hero h1 { font-family: var(--font-secondary); font-size: 3rem; color: var(--text-dark); margin-bottom: 1rem; }
+        .filter-buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .gallery-filter-btn { padding: 0.75rem 1.5rem; border-radius: 50px; background: white; border: 2px solid var(--light-grey); color: var(--text-dark); font-weight: 500; transition: all var(--transition-fast); cursor: pointer; }
+        .gallery-filter-btn.active, .gallery-filter-btn:hover { background: var(--primary-color); border-color: var(--primary-color); color: white; }
+        body.dark-mode .gallery-filter-btn { background: var(--cream); }
+        .gallery-grid { columns: 3; column-gap: 1.5rem; }
+        .gallery-item { break-inside: avoid; margin-bottom: 1.5rem; border-radius: var(--radius-md); overflow: hidden; position: relative; cursor: pointer; }
+        .gallery-item img { width: 100%; height: auto; display: block; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.4s; color: white; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-caption { font-weight: 500; font-size: 1rem; }
+        .gallery-category { font-size: 0.85rem; opacity: 0.8; margin-top: 0.25rem; }
+        .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 2rem; }
+        .lightbox.active { display: flex; flex-direction: column; }
+        .lightbox img { max-width: 90vw; max-height: 80vh; object-fit: contain; border-radius: var(--radius-md); }
+        .lightbox-caption { color: white; text-align: center; margin-top: 1rem; font-size: 1.1rem; }
+        #close-lightbox { position: absolute; top: 1.5rem; right: 1.5rem; color: white; font-size: 2rem; cursor: pointer; background: none; border: none; transition: transform var(--transition-fast); }
+        #close-lightbox:hover { transform: rotate(90deg); }
+        @media (max-width: 768px) { .gallery-grid { columns: 2; } .page-hero h1 { font-size: 2rem; } }
+        @media (max-width: 480px) { .gallery-grid { columns: 1; } }
+    </style>
+</head>
+<body>
+    <div id="loading-screen"><div class="loader"></div><p>Loading...</p></div>
+    <div id="scroll-progress"></div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-plane-departure"></i><span>TripZo</span></div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="packages.html" class="nav-link">Packages</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="offers.html" class="nav-link">Offers</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-extras">
+                <button id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <h1>Travel Photography Gallery</h1>
+        <p>Capturing the world's most breathtaking moments</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="filter-buttons">
+                    <button class="gallery-filter-btn active" data-filter="all">All</button>
+                    <button class="gallery-filter-btn" data-filter="beaches">Beaches</button>
+                    <button class="gallery-filter-btn" data-filter="mountains">Mountains</button>
+                    <button class="gallery-filter-btn" data-filter="cities">Cities</button>
+                    <button class="gallery-filter-btn" data-filter="wildlife">Wildlife</button>
+                    <button class="gallery-filter-btn" data-filter="adventure">Adventure</button>
+                    <button class="gallery-filter-btn" data-filter="culture">Culture</button>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-category="beaches">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600" alt="Tropical beach with crystal clear turquoise water and white sand">
+                        <div class="gallery-overlay"><span class="gallery-caption">Maldives Paradise</span><span class="gallery-category">Beaches</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="mountains">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="Snow-capped mountain peaks with morning sunlight">
+                        <div class="gallery-overlay"><span class="gallery-caption">Alpine Majesty</span><span class="gallery-category">Mountains</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="cities">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" alt="Paris Eiffel Tower at sunset">
+                        <div class="gallery-overlay"><span class="gallery-caption">Paris at Sunset</span><span class="gallery-category">Cities</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="wildlife">
+                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600" alt="Majestic African elephant in Serengeti">
+                        <div class="gallery-overlay"><span class="gallery-caption">Serengeti Giants</span><span class="gallery-category">Wildlife</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="adventure">
+                        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=600" alt="Rock climber ascending mountain face">
+                        <div class="gallery-overlay"><span class="gallery-caption">Summit Challenge</span><span class="gallery-category">Adventure</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="culture">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600" alt="Tokyo skyline at night with vibrant neon city lights">
+                        <div class="gallery-overlay"><span class="gallery-caption">Tokyo Serenity</span><span class="gallery-category">Culture</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="beaches">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" alt="Sunrise over peaceful ocean beach">
+                        <div class="gallery-overlay"><span class="gallery-caption">Ocean Sunrise</span><span class="gallery-category">Beaches</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="mountains">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Mountain hiker overlooking valley at golden hour">
+                        <div class="gallery-overlay"><span class="gallery-caption">Golden Hour Trek</span><span class="gallery-category">Mountains</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="cities">
+                        <img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=600" alt="New York City skyline at night">
+                        <div class="gallery-overlay"><span class="gallery-caption">City of Dreams</span><span class="gallery-category">Cities</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="wildlife">
+                        <img src="https://images.unsplash.com/photo-1504173010664-32509107de31?w=600" alt="Lions resting in savanna at sunset">
+                        <div class="gallery-overlay"><span class="gallery-caption">Lion's Kingdom</span><span class="gallery-category">Wildlife</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="adventure">
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600" alt="Kayaking on pristine mountain lake">
+                        <div class="gallery-overlay"><span class="gallery-caption">Lake Explorer</span><span class="gallery-category">Adventure</span></div>
+                    </div>
+                    <div class="gallery-item" data-category="culture">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600" alt="Taj Mahal reflecting pool at dawn">
+                        <div class="gallery-overlay"><span class="gallery-caption">Timeless Wonder</span><span class="gallery-category">Culture</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+        <button id="close-lightbox" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo"><i class="fas fa-plane-departure"></i> <span>TripZo</span></div>
+                    <p>Your trusted partner in creating unforgettable travel experiences around the globe.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="offers.html">Special Offers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@tripzo.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TripZo. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a><span>|</span><a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/script.js"></script>
+</body>
+</html>

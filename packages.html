@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our exclusive travel packages - Beach vacations, mountain adventures, luxury cruises, wildlife safaris, and more. Find your perfect journey with TripZo.">
+    <meta name="keywords" content="travel packages, tour packages, beach vacation, mountain adventure, cruise, safari, honeymoon packages">
+    <title>Travel Packages - TripZo | Explore Amazing Destinations</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero { padding: 10rem 2rem 5rem; background: linear-gradient(135deg, rgba(79, 163, 232, 0.1), rgba(125, 211, 192, 0.1)); text-align: center; }
+        .page-hero h1 { font-family: var(--font-secondary); font-size: 3rem; color: var(--text-dark); margin-bottom: 1rem; }
+        .filter-buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .package-filter-btn { padding: 0.75rem 1.5rem; border-radius: 50px; background: white; border: 2px solid var(--light-grey); color: var(--text-dark); font-weight: 500; transition: all var(--transition-fast); cursor: pointer; }
+        .package-filter-btn.active, .package-filter-btn:hover { background: var(--primary-color); border-color: var(--primary-color); color: white; }
+        body.dark-mode .package-filter-btn { background: var(--cream); border-color: var(--light-grey); }
+        @media (max-width: 768px) { .page-hero h1 { font-size: 2rem; } .filter-buttons { gap: 0.5rem; } .package-filter-btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; } }
+    </style>
+</head>
+<body>
+    <div id="loading-screen"><div class="loader"></div><p>Loading...</p></div>
+    <div id="scroll-progress"></div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-plane-departure"></i><span>TripZo</span></div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="packages.html" class="nav-link active">Packages</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="offers.html" class="nav-link">Offers</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-extras">
+                <button id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <h1>Our Travel Packages</h1>
+        <p>Discover carefully curated experiences for every type of traveler</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="filter-buttons">
+                    <button class="package-filter-btn active" data-filter="all">All Packages</button>
+                    <button class="package-filter-btn" data-filter="beach">Beach</button>
+                    <button class="package-filter-btn" data-filter="mountain">Mountain</button>
+                    <button class="package-filter-btn" data-filter="cruise">Cruise</button>
+                    <button class="package-filter-btn" data-filter="safari">Safari</button>
+                    <button class="package-filter-btn" data-filter="city">City Breaks</button>
+                    <button class="package-filter-btn" data-filter="honeymoon">Honeymoon</button>
+                </div>
+
+                <div class="packages-grid">
+                    <div class="package-card glass-effect fade-in-up" data-category="beach">
+                        <div class="package-badge">Popular</div>
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600" alt="Tropical beach resort">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(4.9)</span></div>
+                            <h3>Tropical Paradise Escape</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 7 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-hotel"></i> 5 Star</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$1,299</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="mountain">
+                        <div class="package-badge hot">Hot Deal</div>
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="Mountain landscape">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(4.7)</span></div>
+                            <h3>Alpine Adventure Trek</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Swiss Alps, Switzerland</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 10 Days</span>
+                                <span><i class="fas fa-users"></i> 4 Person</span>
+                                <span><i class="fas fa-hiking"></i> Adventure</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$2,499</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="cruise">
+                        <div class="package-badge">Luxury</div>
+                        <img src="https://images.unsplash.com/photo-1594741158704-5a784b8e59c4?w=600" alt="Luxury cruise ship on Mediterranean Sea">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(5.0)</span></div>
+                            <h3>Mediterranean Cruise</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Mediterranean Sea</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 14 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-ship"></i> Cruise</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$3,999</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="safari">
+                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600" alt="African safari elephants">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(4.8)</span></div>
+                            <h3>African Wildlife Safari</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Serengeti, Tanzania</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 8 Days</span>
+                                <span><i class="fas fa-users"></i> 3 Person</span>
+                                <span><i class="fas fa-paw"></i> Safari</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$3,200</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="city">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" alt="Paris cityscape">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(4.6)</span></div>
+                            <h3>Paris City Explorer</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Paris, France</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 5 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-city"></i> City</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$1,599</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="honeymoon">
+                        <div class="package-badge">Romantic</div>
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" alt="Maldives beach sunset">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(5.0)</span></div>
+                            <h3>Maldives Honeymoon</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Maldives</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 6 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-heart"></i> Honeymoon</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$2,800</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="beach">
+                        <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=600" alt="Turquoise Caribbean sea with white sand beach in the Bahamas">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(4.9)</span></div>
+                            <h3>Caribbean Getaway</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Bahamas</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 7 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-umbrella-beach"></i> Beach</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$1,899</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="mountain">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Mountain hiking">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(4.7)</span></div>
+                            <h3>Himalayan Expedition</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Nepal</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 12 Days</span>
+                                <span><i class="fas fa-users"></i> 4 Person</span>
+                                <span><i class="fas fa-mountain"></i> Trekking</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$2,100</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card glass-effect fade-in-up" data-category="city">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600" alt="Tokyo skyline at night with neon lights and skyscrapers">
+                        <div class="package-content">
+                            <div class="package-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(4.8)</span></div>
+                            <h3>Tokyo Discovery</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Tokyo, Japan</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 6 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-torii-gate"></i> Culture</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price"><span class="price-label">From</span><span class="price">$1,700</span></div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo"><i class="fas fa-plane-departure"></i> <span>TripZo</span></div>
+                    <p>Your trusted partner in creating unforgettable travel experiences around the globe.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="offers.html">Special Offers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Destinations</h3>
+                    <ul class="footer-links">
+                        <li><a href="packages.html">Beach Vacations</a></li>
+                        <li><a href="packages.html">Mountain Tours</a></li>
+                        <li><a href="packages.html">City Breaks</a></li>
+                        <li><a href="packages.html">Wildlife Safari</a></li>
+                        <li><a href="packages.html">Cruise Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@tripzo.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TripZo. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/script.js"></script>
+</body>
+</html>

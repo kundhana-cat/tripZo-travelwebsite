@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your dream vacation with TripZo. Fill out our secure booking form and our team will confirm your reservation within 24 hours.">
+    <meta name="keywords" content="book travel, travel booking, vacation booking, tour reservation, travel form">
+    <title>Book Your Trip - TripZo | Secure Travel Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero { padding: 10rem 2rem 5rem; background: linear-gradient(135deg, rgba(79, 163, 232, 0.1), rgba(125, 211, 192, 0.1)); text-align: center; }
+        .page-hero h1 { font-family: var(--font-secondary); font-size: 3rem; color: var(--text-dark); margin-bottom: 1rem; }
+        .booking-wrapper { display: grid; grid-template-columns: 1fr 350px; gap: 3rem; align-items: start; }
+        .booking-form-card { padding: 3rem; border-radius: var(--radius-lg); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { font-weight: 500; color: var(--text-dark); font-size: 0.95rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--light-grey);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all var(--transition-fast);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 4px rgba(79, 163, 232, 0.1); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .payment-methods { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .payment-btn { padding: 0.75rem 1.5rem; border: 2px solid var(--light-grey); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.5rem; cursor: pointer; transition: all var(--transition-fast); font-size: 0.9rem; }
+        .payment-btn.active, .payment-btn:hover { border-color: var(--primary-color); color: var(--primary-color); background: rgba(79, 163, 232, 0.05); }
+        .checkbox-group { display: flex; align-items: center; gap: 1rem; }
+        .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary-color); cursor: pointer; }
+        .booking-sidebar { position: sticky; top: 100px; }
+        .sidebar-card { padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem; }
+        .sidebar-card h3 { font-size: 1.2rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--light-grey); }
+        .summary-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--light-grey); }
+        .summary-item:last-child { border-bottom: none; }
+        .total-row { font-weight: 700; font-size: 1.15rem; margin-top: 0.5rem; padding-top: 1rem; border-top: 2px solid var(--primary-color) !important; border-bottom: none !important; }
+        .contact-info li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; color: var(--text-light); }
+        .contact-info i { color: var(--primary-color); width: 20px; }
+        /* Popup */
+        .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; display: none; align-items: center; justify-content: center; }
+        .popup-overlay.active { display: flex; }
+        .popup-content { background: white; border-radius: var(--radius-lg); padding: 3rem; text-align: center; max-width: 500px; width: 90%; box-shadow: var(--shadow-lg); animation: zoomIn 0.4s ease; }
+        body.dark-mode .popup-content { background: var(--cream); }
+        .popup-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #28A745, #34c759); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; }
+        .popup-content h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .popup-content p { color: var(--text-light); margin-bottom: 2rem; }
+        @media (max-width: 992px) { .booking-wrapper { grid-template-columns: 1fr; } .booking-sidebar { position: static; } }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .page-hero h1 { font-size: 2rem; } .booking-form-card { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div id="loading-screen"><div class="loader"></div><p>Loading...</p></div>
+    <div id="scroll-progress"></div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-plane-departure"></i><span>TripZo</span></div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="packages.html" class="nav-link">Packages</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="offers.html" class="nav-link">Offers</a></li>
+                <li><a href="booking.html" class="nav-link active">Booking</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-extras">
+                <button id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <h1>Book Your Dream Trip</h1>
+        <p>Fill in your details and let us create the journey of a lifetime</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="booking-wrapper">
+                    <!-- Booking Form -->
+                    <div class="booking-form-card glass-effect fade-in-up">
+                        <h2 style="font-family: var(--font-secondary); font-size: 1.8rem; margin-bottom: 2rem;">Travel Booking Form</h2>
+                        <form id="booking-form" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="full-name">Full Name *</label>
+                                    <input type="text" id="full-name" name="full-name" placeholder="John Smith" autocomplete="name" required aria-required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required aria-required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" required aria-required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="travelers">Number of Travelers *</label>
+                                    <input type="number" id="travelers" name="travelers" placeholder="2" min="1" max="20" required aria-required="true">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="destination">Destination *</label>
+                                    <input type="text" id="destination" name="destination" placeholder="e.g., Bali, Switzerland, Maldives" required aria-required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="travel-date">Travel Date *</label>
+                                    <input type="date" id="travel-date" name="travel-date" required aria-required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="return-date">Return Date</label>
+                                    <input type="date" id="return-date" name="return-date">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="package">Package Selection *</label>
+                                    <select id="package" name="package" required aria-required="true">
+                                        <option value="">-- Select a Package --</option>
+                                        <option value="beach" data-price="185" data-duration="7">Beach Vacation</option>
+                                        <option value="mountain" data-price="250" data-duration="10">Mountain Adventure</option>
+                                        <option value="cruise" data-price="285" data-duration="14">Luxury Cruise</option>
+                                        <option value="safari" data-price="400" data-duration="8">Wildlife Safari</option>
+                                        <option value="city" data-price="320" data-duration="5">City Break</option>
+                                        <option value="honeymoon" data-price="467" data-duration="6">Honeymoon Package</option>
+                                        <option value="family" data-price="150" data-duration="7">Family Trip</option>
+                                        <option value="custom" data-price="200" data-duration="7">Custom Package</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="special-requests">Special Requests</label>
+                                    <textarea id="special-requests" name="special-requests" placeholder="Dietary requirements, accessibility needs, room preferences, etc."></textarea>
+                                </div>
+                                <!-- Payment Method (UI only) -->
+                                <div class="form-group full-width">
+                                    <label>Preferred Payment Method</label>
+                                    <div class="payment-methods" id="payment-methods">
+                                        <button type="button" class="payment-btn active" data-method="card"><i class="fas fa-credit-card"></i> Credit Card</button>
+                                        <button type="button" class="payment-btn" data-method="paypal"><i class="fab fa-paypal"></i> PayPal</button>
+                                        <button type="button" class="payment-btn" data-method="bank"><i class="fas fa-university"></i> Bank Transfer</button>
+                                        <button type="button" class="payment-btn" data-method="crypto"><i class="fab fa-bitcoin"></i> Crypto</button>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="terms" name="terms" aria-label="Accept terms and conditions">
+                                        <label for="terms">I agree to the <a href="#" style="color: var(--primary-color);">Terms & Conditions</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a></label>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <button type="submit" class="btn btn-primary ripple" style="width: 100%; font-size: 1.1rem; padding: 1.25rem;">
+                                        <i class="fas fa-paper-plane"></i> Submit Booking Request
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="booking-sidebar">
+                        <div class="sidebar-card glass-effect">
+                            <h3>Booking Summary</h3>
+                            <div class="summary-item"><span>Package Type</span><span id="sum-package">—</span></div>
+                            <div class="summary-item"><span>Duration</span><span id="sum-duration">—</span></div>
+                            <div class="summary-item"><span>Travelers</span><span id="sum-travelers">—</span></div>
+                            <div class="summary-item"><span>Price Per Person</span><span id="sum-ppp">—</span></div>
+                            <div class="summary-item"><span>Travel Date</span><span id="sum-date">—</span></div>
+                            <div class="summary-item total-row"><span>Total Estimate</span><span id="sum-total">—</span></div>
+                        </div>
+                        <div class="sidebar-card glass-effect">
+                            <h3>Need Help?</h3>
+                            <ul class="contact-info">
+                                <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                                <li><i class="fas fa-envelope"></i> book@tripzo.com</li>
+                                <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+                                <li><i class="fas fa-headset"></i> 24/7 Support Available</li>
+                            </ul>
+                        </div>
+                        <div class="sidebar-card glass-effect">
+                            <h3>Why Book With Us?</h3>
+                            <ul class="contact-info">
+                                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> Best price guarantee</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> Free cancellation 48hrs</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> Secure payment</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> Instant confirmation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="popup-content">
+            <div class="popup-icon"><i class="fas fa-check"></i></div>
+            <h2 id="popup-title">Booking Submitted!</h2>
+            <p>Your booking request has been received. Our travel experts will contact you within 24 hours to confirm your reservation.</p>
+            <a href="index.html" class="btn btn-primary" onclick="closeSuccessPopup()">Return to Home</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo"><i class="fas fa-plane-departure"></i> <span>TripZo</span></div>
+                    <p>Your trusted partner in creating unforgettable travel experiences.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="offers.html">Special Offers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@tripzo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TripZo. All Rights Reserved.</p>
+                <div class="footer-bottom-links"><a href="#">Privacy Policy</a><span>|</span><a href="#">Terms of Service</a></div>
+            </div>
+        </div>
+    </footer>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        // Payment method selector
+        document.querySelectorAll('.payment-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // ============================================
+        // Live Booking Price Calculator
+        // ============================================
+        const packageSelect = document.getElementById('package');
+        const travelersInput = document.getElementById('travelers');
+        const travelDateInput = document.getElementById('travel-date');
+
+        const packageNames = {
+            beach: 'Beach Vacation',
+            mountain: 'Mountain Adventure',
+            cruise: 'Luxury Cruise',
+            safari: 'Wildlife Safari',
+            city: 'City Break',
+            honeymoon: 'Honeymoon Package',
+            family: 'Family Trip',
+            custom: 'Custom Package'
+        };
+
+        function updateSummary() {
+            const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+            const travelers = parseInt(travelersInput.value) || 0;
+            const travelDate = travelDateInput.value;
+
+            const pricePerPerson = parseInt(selectedOption.getAttribute('data-price')) || 0;
+            const duration = parseInt(selectedOption.getAttribute('data-duration')) || 0;
+            const packageVal = packageSelect.value;
+
+            // Update summary fields
+            document.getElementById('sum-package').textContent =
+                packageVal ? packageNames[packageVal] : '—';
+
+            document.getElementById('sum-duration').textContent =
+                duration ? duration + ' Days' : '—';
+
+            document.getElementById('sum-travelers').textContent =
+                travelers > 0 ? travelers + (travelers === 1 ? ' Adult' : ' Adults') : '—';
+
+            document.getElementById('sum-ppp').textContent =
+                pricePerPerson ? '$' + pricePerPerson.toLocaleString() + ' / person' : '—';
+
+            document.getElementById('sum-date').textContent =
+                travelDate ? new Date(travelDate + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+
+            // Calculate total
+            if (pricePerPerson > 0 && travelers > 0) {
+                const total = pricePerPerson * travelers;
+                document.getElementById('sum-total').textContent = '$' + total.toLocaleString();
+                document.getElementById('sum-total').style.color = 'var(--primary-color)';
+            } else {
+                document.getElementById('sum-total').textContent = '—';
+            }
+        }
+
+        packageSelect.addEventListener('change', updateSummary);
+        travelersInput.addEventListener('input', updateSummary);
+        travelDateInput.addEventListener('change', updateSummary);
+    </script>
+</body>
+</html>

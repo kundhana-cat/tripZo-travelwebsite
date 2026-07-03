@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TripZo - Discover your next adventure with the world's leading travel agency. Explore exotic destinations, luxury packages, and unforgettable experiences.">
+    <meta name="keywords" content="travel, vacation, tour packages, adventure, luxury travel, beach vacation, mountain tours, world travel">
+    <title>TripZo - Discover Your Next Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p>Preparing Your Journey...</p>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>TripZo</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="packages.html" class="nav-link">Packages</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="offers.html" class="nav-link">Offers</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-extras">
+                <button id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <h1 class="typing-text">Discover Your Next Adventure</h1>
+            <p class="hero-subtitle">Embark on a journey of a lifetime. Explore breathtaking destinations and create unforgettable memories.</p>
+            <div class="hero-buttons">
+                <a href="packages.html" class="btn btn-primary ripple">Explore Packages</a>
+                <a href="booking.html" class="btn btn-secondary ripple">Book Now</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down floating"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- Popular Destinations -->
+        <section class="destinations section" id="destinations">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Top Picks</span>
+                    <h2>Popular Destinations</h2>
+                    <p>Explore the world's most breathtaking locations</p>
+                </div>
+                <div class="destinations-grid">
+                    <div class="destination-card glass-effect fade-in-up">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600" alt="Tropical beach with palm trees and crystal clear water">
+                            <div class="destination-overlay">
+                                <h3>Maldives</h3>
+                                <p>Paradise on Earth</p>
+                                <a href="packages.html" class="btn-small">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=600" alt="Swiss Alps mountain peaks covered in snow">
+                            <div class="destination-overlay">
+                                <h3>Swiss Alps</h3>
+                                <p>Mountain Majesty</p>
+                                <a href="packages.html" class="btn-small">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" alt="Paris cityscape with Eiffel Tower at sunset">
+                            <div class="destination-overlay">
+                                <h3>Paris</h3>
+                                <p>City of Love</p>
+                                <a href="packages.html" class="btn-small">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card glass-effect fade-in-up" style="animation-delay: 0.3s">
+                        <div class="destination-image">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600" alt="Tokyo skyline at night with neon lights and city glow">
+                            <div class="destination-overlay">
+                                <h3>Tokyo</h3>
+                                <p>Cultural Wonder</p>
+                                <a href="packages.html" class="btn-small">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="why-choose section bg-light">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Our Strengths</span>
+                    <h2>Why Choose TripZo</h2>
+                    <p>Your trusted partner in creating unforgettable travel experiences</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-effect fade-in-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Safe & Secure</h3>
+                        <p>Your safety is our top priority with comprehensive travel insurance and 24/7 support</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Best Price Guarantee</h3>
+                        <p>Competitive pricing with no hidden costs and flexible payment options</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Round-the-clock customer service to assist you at every step of your journey</p>
+                    </div>
+                    <div class="feature-card glass-effect fade-in-up" style="animation-delay: 0.3s">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>Award Winning</h3>
+                        <p>Recognized globally for excellence in travel services and customer satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item fade-in-up">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" data-target="50000">0</div>
+                        <div class="stat-label">Happy Travelers</div>
+                    </div>
+                    <div class="stat-item fade-in-up" style="animation-delay: 0.1s">
+                        <div class="stat-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-number" data-target="150">0</div>
+                        <div class="stat-label">Destinations</div>
+                    </div>
+                    <div class="stat-item fade-in-up" style="animation-delay: 0.2s">
+                        <div class="stat-icon">
+                            <i class="fas fa-hotel"></i>
+                        </div>
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Hotel Partners</div>
+                    </div>
+                    <div class="stat-item fade-in-up" style="animation-delay: 0.3s">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-number" data-target="25">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Packages -->
+        <section class="packages section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Special Deals</span>
+                    <h2>Featured Packages</h2>
+                    <p>Handpicked travel experiences just for you</p>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card glass-effect fade-in-up">
+                        <div class="package-badge">Popular</div>
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600" alt="Tropical beach resort with overwater bungalows">
+                        <div class="package-content">
+                            <div class="package-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(4.9)</span>
+                            </div>
+                            <h3>Tropical Paradise Escape</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 7 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-hotel"></i> 5 Star</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="price-label">From</span>
+                                    <span class="price">$1,299</span>
+                                </div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="package-badge hot">Hot Deal</div>
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="Mountain landscape with hiking trail and snow peaks">
+                        <div class="package-content">
+                            <div class="package-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.7)</span>
+                            </div>
+                            <h3>Alpine Adventure Trek</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Swiss Alps, Switzerland</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 10 Days</span>
+                                <span><i class="fas fa-users"></i> 4 Person</span>
+                                <span><i class="fas fa-hiking"></i> Adventure</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="price-label">From</span>
+                                    <span class="price">$2,499</span>
+                                </div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="package-badge">Luxury</div>
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600" alt="Luxury cruise ship on tropical ocean waters">
+                        <div class="package-content">
+                            <div class="package-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(5.0)</span>
+                            </div>
+                            <h3>Mediterranean Cruise</h3>
+                            <p class="package-location"><i class="fas fa-map-marker-alt"></i> Mediterranean Sea</p>
+                            <div class="package-features">
+                                <span><i class="fas fa-clock"></i> 14 Days</span>
+                                <span><i class="fas fa-users"></i> 2 Person</span>
+                                <span><i class="fas fa-ship"></i> Cruise</span>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="price-label">From</span>
+                                    <span class="price">$3,999</span>
+                                </div>
+                                <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" style="margin-top: 3rem;">
+                    <a href="packages.html" class="btn btn-outline-primary">View All Packages</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials section bg-light">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Reviews</span>
+                    <h2>What Our Travelers Say</h2>
+                    <p>Real experiences from real travelers</p>
+                </div>
+                <div class="testimonials-slider" id="testimonials-slider">
+                    <div class="testimonial-card glass-effect">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"TripZo made our honeymoon absolutely perfect! Every detail was taken care of, and the destinations were breathtaking. We couldn't have asked for a better experience."</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=1" alt="Sarah Johnson profile picture">
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <p>Honeymooner</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass-effect">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Amazing service! The mountain trek was well-organized, and the guides were professional and friendly. I felt safe throughout the entire journey. Highly recommend!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=12" alt="Michael Chen profile picture">
+                            <div>
+                                <h4>Michael Chen</h4>
+                                <p>Adventure Seeker</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass-effect">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Our family vacation was unforgettable! The itinerary was perfect for both adults and kids. Thank you for making our trip stress-free and magical."</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="Emma Rodriguez profile picture">
+                            <div>
+                                <h4>Emma Rodriguez</h4>
+                                <p>Family Traveler</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev" id="prev-testimonial" aria-label="Previous testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slider-dots" id="testimonial-dots"></div>
+                    <button class="slider-btn next" id="next-testimonial" aria-label="Next testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Offers -->
+        <section class="offers section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Limited Time</span>
+                    <h2>Latest Offers</h2>
+                    <p>Don't miss out on these exclusive deals</p>
+                </div>
+                <div class="offers-grid">
+                    <div class="offer-card glass-effect fade-in-up">
+                        <div class="offer-ribbon">30% OFF</div>
+                        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600" alt="Sunset beach view with palm trees">
+                        <div class="offer-content">
+                            <h3>Summer Beach Special</h3>
+                            <p>Book your beach getaway now and save big!</p>
+                            <a href="offers.html" class="btn btn-primary">View Offer</a>
+                        </div>
+                    </div>
+                    <div class="offer-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="offer-ribbon">FLASH SALE</div>
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600" alt="Beautiful mountain lake surrounded by forest">
+                        <div class="offer-content">
+                            <h3>Weekend Adventure</h3>
+                            <p>Last minute deals for the perfect weekend escape</p>
+                            <a href="offers.html" class="btn btn-primary">View Offer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Tips -->
+        <section class="travel-tips section bg-light">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-label">Pro Tips</span>
+                    <h2>Travel Tips</h2>
+                    <p>Expert advice to make your travels smoother</p>
+                </div>
+                <div class="tips-grid">
+                    <article class="tip-card glass-effect fade-in-up">
+                        <div class="tip-icon"><i class="fas fa-passport"></i></div>
+                        <h3>Visa & Documents</h3>
+                        <p>Always check visa requirements 3 months ahead. Keep digital copies of all documents in secure cloud storage.</p>
+                    </article>
+                    <article class="tip-card glass-effect fade-in-up" style="animation-delay: 0.1s">
+                        <div class="tip-icon"><i class="fas fa-suitcase-rolling"></i></div>
+                        <h3>Smart Packing</h3>
+                        <p>Pack light and versatile clothing. Use packing cubes to maximize space and keep organized throughout your trip.</p>
+                    </article>
+                    <article class="tip-card glass-effect fade-in-up" style="animation-delay: 0.2s">
+                        <div class="tip-icon"><i class="fas fa-coins"></i></div>
+                        <h3>Budget Wisely</h3>
+                        <p>Research local currency, exchange rates, and set a daily budget. Always carry some local cash for emergencies.</p>
+                    </article>
+                    <article class="tip-card glass-effect fade-in-up" style="animation-delay: 0.3s">
+                        <div class="tip-icon"><i class="fas fa-heart-pulse"></i></div>
+                        <h3>Health & Safety</h3>
+                        <p>Get necessary vaccinations, carry a first-aid kit, and ensure you have comprehensive travel insurance coverage.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter section">
+            <div class="container">
+                <div class="newsletter-wrapper glass-effect fade-in-up">
+                    <div class="newsletter-content">
+                        <div class="newsletter-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="newsletter-text">
+                            <h2>Subscribe to Our Newsletter</h2>
+                            <p>Get exclusive travel deals, tips, and inspiration delivered to your inbox</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form" novalidate>
+                        <input type="email" id="newsletter-email" placeholder="Enter your email address" aria-label="Email for newsletter" required>
+                        <button type="submit" class="btn btn-primary ripple">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-plane-departure"></i>
+                        <span>TripZo</span>
+                    </div>
+                    <p>Your trusted partner in creating unforgettable travel experiences around the globe.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="offers.html">Special Offers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Destinations</h3>
+                    <ul class="footer-links">
+                        <li><a href="packages.html">Beach Vacations</a></li>
+                        <li><a href="packages.html">Mountain Tours</a></li>
+                        <li><a href="packages.html">City Breaks</a></li>
+                        <li><a href="packages.html">Wildlife Safari</a></li>
+                        <li><a href="packages.html">Cruise Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@tripzo.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TripZo. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
